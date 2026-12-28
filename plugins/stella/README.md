@@ -4,7 +4,7 @@ Connect to [stella](https://stll.app), the open-source legal workspace, through
 its remote MCP server. This plugin includes the server configuration and a
 `get-started` skill that guides sign-in and verifies the connection.
 
-Version 1.1.1 includes listing descriptions, capability labels, starter prompts,
+The package includes listing descriptions, capability labels, starter prompts,
 publisher and policy links, and 512 × 512 PNG icons.
 The bundled onboarding skill runs setup only when requested. Icon artwork is
 the app favicon from `stella/stella`, `apps/web/public/favicon.svg`; its blue
@@ -40,12 +40,62 @@ The skill links to the connection guide below for setup details.
 MCP calls send the selected tool's arguments to the configured stella server
 and return its results to your assistant. These arguments and results can
 include legal-source text and the matter, document, or contact data your
-account can access. Available tools depend on your permissions and enabled
-features; write tools can change records and documents. The plugin bundles
-no hooks, package downloads, or local server executable.
+account can access. The plugin bundles no hooks, package downloads, or local
+server executable.
 
 For self-hosted instances, use your own server address. The connection guide
 also describes the `/mcp-anonymized` and `/mcp-law` endpoints.
+
+## What the tools can do
+
+Which tools you see depends on your permissions and the features enabled for
+your organization. Besides searching and reading, the server's tools can:
+
+- **Create and change** matters, documents and their versions, document
+  properties, folders, templates, clauses, playbooks, contacts, tasks, time
+  entries, highlights and comments, and notes about research websites.
+- **Delete** matters (with their documents, tasks and chat history), documents,
+  folders or single document versions, contacts, tasks, clauses, time entries,
+  notes about research websites, and your own highlights and comments; and
+  unlink a contact from a matter. Most deletions are permanent.
+- **Change access**: give an organization member access to a matter, or remove
+  it.
+- **Change the organization**: set its practice jurisdictions or update its
+  settings.
+- **Send outside stella**: `submit_feedback` sends a report you approved to the
+  stella maintainers by email, and the report may be published as a public
+  issue. Company, counterparty and court-proceeding lookups send the details
+  you look up, such as a name, birth date or number, to public registers and
+  lists; so does filling a template that has register-lookup fields. Searches
+  of Spanish legislation go to the official gazette (BOE). Tools that take a
+  file can download it from a link your assistant passes.
+
+No tool makes payments, moves money, files documents with a court, or emails
+your clients. Your assistant may ask you to approve a tool call before it runs;
+review calls that delete, share or send before you approve them.
+
+## Tools that use another AI model
+
+Most tools return stored data, and your assistant writes the answer. These
+tools pass content to another AI model, which writes text or makes a decision
+that stella returns or stores:
+
+- `fill_template` and `save_filled_template`, when the template has AI fields,
+  AI conditions, or fields that AI adapts to the surrounding text
+- `preview_template_conditions`
+- `run_playbook`, which reviews a matter's documents against a playbook
+
+The model receives the content the task needs, such as template values or
+document text. On `https://api.stll.app` it is run by the AI provider your
+organization connected in its stella settings, under your organization's own
+account with that provider: Google, OpenAI, Anthropic, Mistral, OpenRouter,
+Amazon Bedrock, Microsoft Azure AI Foundry, or an OpenAI-compatible server your
+organization chose. Yes/no and choice questions can go to a separate decision
+model, run by TypeSafe or OpenAI, that your organization connected the same way.
+If you set up stella to use a coding assistant on your own computer, that
+assistant and its provider can run the model instead. Without either, these AI
+steps do not run. On a self-hosted instance, the operator may also connect a
+provider for everyone.
 
 ## Documentation and privacy
 

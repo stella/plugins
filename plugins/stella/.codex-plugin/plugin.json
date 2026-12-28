@@ -1,6 +1,6 @@
 {
   "name": "stella",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Connect stella to search case law and legislation and work with accessible matters and documents.",
   "author": {
     "name": "stella labs, s.r.o.",
@@ -14,7 +14,7 @@
   "interface": {
     "displayName": "stella",
     "shortDescription": "Legal research and matters",
-    "longDescription": "Connect stella to search case law and legislation and work with the matters your account can access. Read documents, find templates, inspect contacts, and perform supported document and matter updates through separate tools. Sign in to stella in your browser and review the requested permissions before connecting. Available tools depend on your permissions and the features enabled for your organization. Results include source references where available. You need a stella account and access to an organization. Legal-source coverage varies by jurisdiction.",
+    "longDescription": "Connect stella to search case law and legislation and work with the matters your account can access. Read documents, find templates, inspect contacts, and perform supported document and matter updates through separate tools. Some tools delete records, change who can access a matter, or send feedback you approved to the stella maintainers. Template AI fields and playbook reviews are written by another AI model, run by the AI provider your organization connected in stella or by a coding assistant you set up on your own computer. Sign in to stella in your browser and review the requested permissions before connecting. Available tools depend on your permissions and the features enabled for your organization. Results include source references where available. You need a stella account and access to an organization. Legal-source coverage varies by jurisdiction.",
     "developerName": "stella labs, s.r.o.",
     "category": "Productivity",
     "capabilities": [
